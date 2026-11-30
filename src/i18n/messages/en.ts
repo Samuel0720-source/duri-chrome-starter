@@ -523,7 +523,7 @@ export const en: Record<keyof typeof ko, string> = {
   "signup.again": "Password again",
   "signup.rule": "At least {n} characters. Use one you don't use elsewhere.",
   "signup.submit": "Create account",
-  "signup.sent": "We sent a confirmation email. Open its link to finish. Check your spam folder if you don't see it.",
+  "signup.sent": "We sent a confirmation email. Open its link to finish. Check your spam folder if you don't see it. If this email already has an account (for example one you made with Google), no new email is sent: sign in instead.",
   "signup.haveAccount": "Already have an account?",
   "forgot.title": "Reset password",
   "forgot.lead": "Enter your account email and we'll send a link to choose a new password.",
