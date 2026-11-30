@@ -10,6 +10,7 @@ import { LangSwitch } from "./lang-switch";
 export const dynamic = "force-dynamic";
 
 const steps = [1, 2, 3] as const;
+const chromeStore = "https://chromewebstore.google.com/detail/dllhkafaljfljgmepejpbkinkcifccak";
 
 // Signed in on this device already? Go straight to the room: the sign-in cookie lasts 400 days
 // and is only removed by "로그아웃". The Chrome popup's "전체 웹앱 열기" lands here.
@@ -39,6 +40,7 @@ export default async function Home() {
           <p className="lead">{t("garden.lead")}</p>
           <div className="actions">
             <a className="button" href="/room">{t("garden.room")} <span aria-hidden="true">↗</span></a>
+            <a className="nav-link" href={chromeStore} target="_blank" rel="noopener">{t("landing.chrome")} ↗</a>
             <a className="nav-link" href="#our-days">{t("garden.calendar")} ↓</a>
           </div>
         </HomeLive>
@@ -67,6 +69,7 @@ export default async function Home() {
               <p className="lead">{t("landing.installLead")}</p>
             </div>
             <div className="band-actions">
+              <a className="button" href={chromeStore} target="_blank" rel="noopener">{t("landing.chrome")}</a>
               <InstallControl />
               <a className="button" href="/room">{t("landing.start")}</a>
             </div>

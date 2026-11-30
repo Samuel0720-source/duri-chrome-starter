@@ -13,7 +13,16 @@ const jua = Jua({ weight: "400", subsets: ["latin"], preload: false, display: "s
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
-  return { title: t("app.title"), description: t("app.description"), icons: { apple: "/icons/apple-touch.png" } };
+  const title = t("app.title"), description = t("app.description");
+  return {
+    metadataBase: new URL("https://duri-chrome-starter.vercel.app"),
+    title,
+    description,
+    icons: { apple: "/icons/apple-touch.png" },
+    alternates: { canonical: "/" },
+    openGraph: { type: "website", siteName: "Duri", title, description, url: "/", images: [{ url: "/og.png", width: 1200, height: 630, alt: title }] },
+    twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
+  };
 }
 export const viewport: Viewport = {
   width: "device-width",
