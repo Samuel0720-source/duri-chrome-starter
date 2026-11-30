@@ -356,3 +356,4 @@
 - **실제 확인:** 배포본에서 인증 파일·robots·sitemap·og.png 200, 홈 HTML에 og:image와 스토어 링크 있음. Search Console URL 접두어 속성 소유권 확인 완료(HTML 파일), 사이트맵 제출(첫 상태 "가져올 수 없음"은 재시도 대기), duri.app.official@gmail.com 소유자 추가.
 - **홍보물:** 27초 세로 영상과 공유 이미지는 `demo-recordings` 브랜치(`duri-short.mp4`, `og.png`).
 - **미확인:** 사이트맵 재수집 결과, 스토어 대시보드의 Official URL 지정(발행 계정으로 직접).
+- **게시(2026-11-29):** YouTube Shorts(채널 "두리") https://youtube.com/shorts/21gGBE7Vww8 공개. 설명의 링크를 누를 수 있게 하려면 채널의 1회 전화 인증이 필요. LinkedIn 출시 글 https://www.linkedin.com/feed/update/urn:li:activity:7532969037732159488/ (스토어·웹·영상·GitHub 링크). Reddit은 이 브라우저에서 열 수 없고 Product Hunt는 봇 확인이 떠서 Sam이 직접 올리기로.
