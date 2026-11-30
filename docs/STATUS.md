@@ -349,3 +349,10 @@
 - **실제 검사:** 단위 78 통과, DB 34 통과(pgtest, 2회). Sam이 올린 zip(`da87f0d9…`)은 main 빌드와 같았고 버전만 0.5.6이었음. 새 zip sha256 `2b1eaba1…`, 27개 파일, 권한 `storage`만.
 - **다음 행동:** 대시보드 Package 탭에서 0.5.7 zip으로 교체 후 제출.
 - **제출:** 2026-11-24 Chrome 웹 스토어에 0.5.7 제출(아이템 ID `dllhkafaljfljgmepejpbkinkcifccak`, 발행자 duri.app.official@gmail.com, Public·전 지역·무료, 통과 시 자동 공개). 심사용 계정 `duri.app.official+reviewa/reviewb@gmail.com`이 같은 방에 있는 것을 DB에서 확인. 심사 중에는 두 계정의 비밀번호·방을 바꾸지 않는다.
+
+### 인계 기록 · 2026-11-29 · 공개 후 홍보 준비
+
+- **변경:** 홈 화면에 Chrome 웹 스토어 링크(영웅 영역, 설치 띠), 제목·설명을 검색어 중심으로(`app.title`, `app.description` 한·영), Open Graph/Twitter 미리보기(`public/og.png` 1200×630), `src/app/sitemap.ts`, `src/app/robots.ts`(방·초대·API 제외), Search Console 인증 파일 `public/google71a261c7cb886c70.html`(삭제 금지). README 맨 위에 스토어 링크.
+- **실제 확인:** 배포본에서 인증 파일·robots·sitemap·og.png 200, 홈 HTML에 og:image와 스토어 링크 있음. Search Console URL 접두어 속성 소유권 확인 완료(HTML 파일), 사이트맵 제출(첫 상태 "가져올 수 없음"은 재시도 대기), duri.app.official@gmail.com 소유자 추가.
+- **홍보물:** 27초 세로 영상과 공유 이미지는 `demo-recordings` 브랜치(`duri-short.mp4`, `og.png`).
+- **미확인:** 사이트맵 재수집 결과, 스토어 대시보드의 Official URL 지정(발행 계정으로 직접).

@@ -1,6 +1,6 @@
 # Duri (둘이) · a private two-person room for couples
 
-**Live:** https://duri-chrome-starter.vercel.app · Next.js 16 · TypeScript · Supabase (Postgres, Auth, Realtime, Storage) · Vercel · Chrome extension (MV3)
+**Live:** https://duri-chrome-starter.vercel.app · **Chrome Web Store:** [Duri](https://chromewebstore.google.com/detail/dllhkafaljfljgmepejpbkinkcifccak) · Next.js 16 · TypeScript · Supabase (Postgres, Auth, Realtime, Storage) · Vercel · Chrome extension (MV3)
 
 Duri gives two people one shared room: a day counter and upcoming anniversaries, chat with voice and video calls, a shared photo album, watching videos in sync, a shared drawing board and eight real-time games. It runs as a website, an installable PWA and a Chrome toolbar popup, all from the same code and the same room.
 
