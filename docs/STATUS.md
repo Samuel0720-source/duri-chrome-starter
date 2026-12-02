@@ -357,3 +357,10 @@
 - **홍보물:** 27초 세로 영상과 공유 이미지는 `demo-recordings` 브랜치(`duri-short.mp4`, `og.png`).
 - **미확인:** 사이트맵 재수집 결과, 스토어 대시보드의 Official URL 지정(발행 계정으로 직접).
 - **게시(2026-11-29):** YouTube Shorts(채널 "두리") https://youtube.com/shorts/21gGBE7Vww8 공개. 설명의 링크를 누를 수 있게 하려면 채널의 1회 전화 인증이 필요. LinkedIn 출시 글 https://www.linkedin.com/feed/update/urn:li:activity:7532969037732159488/ (스토어·웹·영상·GitHub 링크). Reddit은 이 브라우저에서 열 수 없고 Product Hunt는 봇 확인이 떠서 Sam이 직접 올리기로.
+
+### 인계 기록 · 2026-12-02 · 탭·게임 전환이 느리고 안 바뀌는 것처럼 보임
+
+- **원인(측정):** 새벽처럼 한동안 아무도 안 쓰면 Vercel 서버 함수가 잠들고, 첫 클릭이 3–4초 걸림(`/room/game` 4.3s → 2.8s → 깨어난 뒤 0.2s). DB 평균은 7ms라 DB 문제 아님. 그동안 화면에 아무 반응이 없어서 "안 넘어간다"로 보였고, 깨어난 뒤에는 게임 전환이 정상(체스 클릭 → `?g=chess`)임을 Sam의 Chrome에서 확인.
+- **변경:** `src/app/room/link-pending.tsx`(Next `useLinkStatus`)로 방 메뉴·게임 버튼을 누르는 즉시 회전 표시, `.github/workflows/keep-warm.yml` 5분마다 가벼운 요청(첫 실행 성공, 0.2s). 그림 퀴즈 비밀 단어 흐름 검사를 "단어가 값으로 전달됐는지"로 바꿈(짧은 단어가 오늘의 질문 문장 안에서 잡히던 오탐).
+- **검사:** 단위 78, CI·live flow 통과.
+- **미확인:** 확장 팝업 안에서의 동작은 직접 열 수 없어 웹과 같은 코드라는 점으로 추정.
