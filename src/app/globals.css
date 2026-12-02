@@ -332,6 +332,11 @@ small { display: block; margin-top: var(--space-3xs); font-weight: 400; color: v
   background: var(--color-paper); color: var(--color-ink); font-weight: 650; text-decoration: none; }
 .game-switch a:hover { border-color: var(--color-accent); color: var(--color-accent); }
 .game-switch a[aria-current="page"] { background: var(--color-accent-wash); border-color: var(--color-accent); color: var(--color-accent); }
+/* A clicked tab shows it is opening right away, even when the server is waking up. */
+.link-label[data-pending] { opacity: 0.7; }
+.link-label[data-pending]::after { content: ""; display: inline-block; inline-size: 0.8em; block-size: 0.8em; margin-inline-start: 0.4em; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; vertical-align: -0.1em; animation: link-spin 0.7s linear infinite; }
+@keyframes link-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .link-label[data-pending]::after { animation: none; } }
 .game-switch a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .draw { display: grid; gap: var(--space-lg); max-width: 760px; }
 .draw-intro, .draw-lobby, .draw-again { display: grid; gap: var(--space-md); justify-items: start; }

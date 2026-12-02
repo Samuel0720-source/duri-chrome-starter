@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getT } from "../../i18n/server";
+import { LinkPending } from "./link-pending";
 
 export type RoomTab = "home" | "game" | "draw" | "watch" | "album" | "chat" | "settings";
 
@@ -28,7 +29,7 @@ export async function RoomTabs({ active }: { active: RoomTab }) {
   return (
     <nav className="room-tabs" aria-label={t("tabs.label")}>
       {tabs.map(([key, href, label]) => (
-        <Link key={key} href={href} aria-current={active === key ? "page" : undefined}><span className="tab-icon" aria-hidden="true">{icons[key]}</span><span>{label}</span></Link>
+        <Link key={key} href={href} aria-current={active === key ? "page" : undefined}><span className="tab-icon" aria-hidden="true">{icons[key]}</span><LinkPending>{label}</LinkPending></Link>
       ))}
     </nav>
   );

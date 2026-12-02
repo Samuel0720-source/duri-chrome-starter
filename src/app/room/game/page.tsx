@@ -18,6 +18,7 @@ import { roomAccess, roomDetails, roomMemberCount } from "../../../lib/room-rend
 import { roomNames } from "../../../lib/room-names";
 import { RoomTabs } from "../room-tabs";
 import { RoomShell } from "../room-shell";
+import { LinkPending } from "../link-pending";
 import { GuessGame } from "./guess-game";
 import { DrawGame } from "./draw-game";
 import { GomokuGame } from "./gomoku-game";
@@ -61,7 +62,7 @@ export default async function GamePage({ searchParams }: { searchParams: Promise
           <>
             <nav className="game-switch" aria-label={t("game.pick")}>
               {games.map(([key, href]) => (
-                <Link key={key} href={href} aria-current={which === key ? "page" : undefined}>{t(`game.${key}`)}</Link>
+                <Link key={key} href={href} aria-current={which === key ? "page" : undefined}><LinkPending>{t(`game.${key}`)}</LinkPending></Link>
               ))}
             </nav>
             <NewGame key={which} roomId={room.id} kind={which} partnerName={partnerName} />
