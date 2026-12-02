@@ -441,6 +441,9 @@ test("two people: create, invite, join, leave, delete", async ({ browser }) => {
 
   // 3e. Drawing quiz. A draws, B guesses. B's browser must never receive the word before the end.
   const bTraffic: string[] = [];
+  // A leak would arrive as the word itself in a JSON or RSC string ("고래"), not inside a longer sentence
+  // such as the day's question, which can contain a short word by chance.
+  const sentAsValue = (w: string) => new RegExp(`["'\`]${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["'\`]`).test(bTraffic.join("\n"));
   pageB.on("response", async (res) => {
     if (!res.url().includes("supabase.co")) return;
     try { bTraffic.push(await res.text()); } catch { /* redirects and aborted calls have no body */ }
@@ -491,7 +494,7 @@ test("two people: create, invite, join, leave, delete", async ({ browser }) => {
   expect(secondsB).toBeGreaterThan(0);
   expect(secondsB).toBeLessThan(100);
   // The word is nowhere in anything B's browser has received so far.
-  expect(bTraffic.join("\n")).not.toContain(word);
+  expect(sentAsValue(word), "the word reached B").toBe(false);
   // A wrong answer can be retried; both see the attempt.
   await pageB.getByLabel("정답", { exact: true }).fill("아님아님아님");
   await pageB.getByRole("button", { name: "제출" }).click();
@@ -514,7 +517,7 @@ test("two people: create, invite, join, leave, delete", async ({ browser }) => {
   await expect(pageB.getByTestId("draw-score")).toHaveText("1");
   const word3 = (await pageA.locator(".draw-word strong").innerText()).trim();
   await pageB.waitForTimeout(1500);
-  expect(bTraffic.join("\n")).not.toContain(word3);
+  expect(sentAsValue(word3), "the next word reached B").toBe(false);
   // Time up: really wait for the database's 100 seconds (no test shortcut; the server key has no table rights).
   // Both screens end on their own when their countdown reaches 0 and the database confirms it.
   await expect(pageA.getByTestId("draw-final")).toHaveText("1개", { timeout: 110_000 });
